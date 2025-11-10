@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Valom Business Consultancy HTML Template</title>
+    <meta name="description" content="Valom Business Consultancy HTML Template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="@Url.Content("~/assets/img/favicon.jpg")">
+    <!-- Place favicon.ico in the root directory -->
+    <!-- CSS here -->
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/animate.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/magnific-popup.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/fontawesome-all.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/swiper-bundle.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/aos.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/jquery.datetimepicker.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/default.css")">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/style.css")">
+
+</head>
+<body class ="white-bg">
+    @await Component.InvokeAsync("Navbar")
+   
+        <main>
+            @RenderBody()
+        </main>
+ 
+
+    @await Component.InvokeAsync("Footer")
+    <!-- JS here -->
+    <script src="@Url.Content("~/assets/js/vendor/jquery-3.7.1.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/jquery.magnific-popup.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/swiper-bundle.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/ajax-form.js")"></script>
+    <script src="@Url.Content("~/assets/js/wow.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/aos.js")"></script>
+    <script src="@Url.Content("~/assets/js/jquery.datetimepicker.min.js")"></script>
+
+    <!-- Gsap -->
+    <script src="@Url.Content("~/assets/js/gsap.min.js")"></script>
+    <!-- Scroll Trigger -->
+    <script src="@Url.Content("~/assets/js/ScrollTrigger.min.js")"></script>
+    <!-- Split Text -->
+    <script src="@Url.Content("~/assets/js/SplitText.min.js")"></script>
+
+    <script src="@Url.Content("~/assets/js/jquery.counterup.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/imagesloaded.pkgd.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/isotope.pkgd.min.js")"></script>
+    <script src="@Url.Content("~/assets/js/main.js")"></script>
+
+</body>
+</html>
