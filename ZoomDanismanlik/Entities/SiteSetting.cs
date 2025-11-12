@@ -25,6 +25,14 @@ namespace ZoomDanismanlik.Entities
         public string? YouTube { get; set; }
         [Display(Name = "Logo")]
         public string? Logo { get; set; }
+        [Display(Name = "SMTP Sunucusu")]
+        public string? SmtpServer { get; set; }
+        [Display(Name = "SMTP Portu")]
+        public int SmtpPort { get; set; }
+        [Display(Name = "SMTP Gönderen Mail")]
+        public string? SmtpEmail { get; set; }
+        [Display(Name = "Mail Şifresi")]
+        public string? EmailPassword { get; set; }
         [Display(Name = "Meta-Keywords")]
         public string? Keywords { get; set; }
         [Display(Name = "Meta-Description")]

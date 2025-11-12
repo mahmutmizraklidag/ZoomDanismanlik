@@ -167,6 +167,9 @@ namespace ZoomDanismanlik.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("EmailPassword")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Facebook")
                         .HasColumnType("nvarchar(max)");
 
@@ -192,6 +195,15 @@ namespace ZoomDanismanlik.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SmtpEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SmtpPort")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SmtpServer")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Twitter")
