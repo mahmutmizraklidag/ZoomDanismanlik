@@ -8,9 +8,8 @@ namespace ZoomDanismanlik.Entities
         [Required(ErrorMessage = "Lütfen başlık giriniz.")]
         [Display(Name = "Başlık")]
         public string Title { get; set; }
-        [Required(ErrorMessage = "Lütfen açıklama giriniz.")]
         [Display(Name = "Açıklama")]
-        public string Description { get; set; }
+        public string? Description { get; set; }
         [Display(Name = "Resim")]
         public string? Image { get; set; }
         [Display(Name = "Ana Hizmet Alanı")]

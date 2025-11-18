@@ -1,4 +1,11 @@
-﻿<!--==============================
+﻿@model IEnumerable<Team>
+@{
+    ViewData["Title"] = "Ekibimiz";
+    ViewData["MetaDescription"] = "Ekibimiz ile tanışın";
+    ViewData["MetaKeywords"] = "Zoom Danışmanlık";
+
+}
+<!--==============================
   Breadcrumb Area
   ==============================-->
 <section class="breadcrumb__area fix" data-background="assets/img/bg/breadcrumb-bg.png">
@@ -7,17 +14,17 @@
         <div class="row align-items-center">
             <div class="col-xl-6">
                 <div class="breadcrumb__content">
-                    <h3 class="title">Team Members</h3>
+                    <h3 class="title">Ekibimiz</h3>
                 </div>
             </div>
             <div class="col-xl-6">
                 <div class="breadcrumb-wrap">
                     <nav class="breadcrumb">
                         <span property="itemListElement" typeof="ListItem">
-                            <a href="index.html">Home</a>
+                            <a asp-controller="Home" asp-action="Index">Anasayfa</a>
                         </span>
                         <span class="breadcrumb-separator">/</span>
-                        <span property="itemListElement" typeof="ListItem">Team Members</span>
+                        <span property="itemListElement" typeof="ListItem">Ekibimiz</span>
                     </nav>
                 </div>
             </div>
@@ -35,168 +42,43 @@ Team Area
         <div class="row justify-content-center">
             <div class="col-xl-6 col-lg-8">
                 <div class="section__title text-center mb-50">
-                    <h2 class="title text-anim2">Our Dedicated People</h2>
-                    <p>We love what we do and we do it with passion. We value the experimentation of the message and smart incentives.</p>
+                    <h2 class="title text-anim2">Ekibimiz</h2>
+                    <p>Birlikte üreten, birlikte gelişen ve kurumların başarısına değer katmak için çalışan uzman ekibimizle tanışın.</p>
                 </div>
             </div>
         </div>
         <div class="row gy-40 justify-content-center">
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-1-1.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
+            @foreach(var item in Model)
+            {
+                <div class="col-xl-4 col-md-6">
+                    <div class="team-card style2">
+                        <div class="box-img image-anim">
+                            <a href="team-details.html" class="thumb">
+                                <img src="/img/@item.Image" alt="img">
+                            </a>
+                        @*     <div class="team-social">
+                                <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
+                                <div class="social-wrap">
+                                    <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
+                                    <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
+                                    <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
+                                    <a target="_blank" href="https://twitter.com/" tabindex="-1">
+                                        <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div> *@
+                        </div>
+                        <div class="team-card-details">
+                            <h4 class="box-title"><a href="#">@item.Name</a></h4>
+                            <span class="box-text">@item.Position</span>
                         </div>
                     </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Andrew Smith</a></h4>
-                        <span class="box-text">Advisor</span>
-                    </div>
                 </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-1-2.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Ethan Matthew</a></h4>
-                        <span class="box-text">Advisor</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-1-3.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Samuel Lucas</a></h4>
-                        <span class="box-text">Advisor</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-2-4.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Grace Abigail</a></h4>
-                        <span class="box-text">Strategist</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-2-3.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Amelia Harper</a></h4>
-                        <span class="box-text">Manager</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="team-card style2">
-                    <div class="box-img image-anim">
-                        <a href="team-details.html" class="thumb">
-                            <img src="assets/img/team/team-2-5.jpg" alt="img">
-                        </a>
-                        <div class="team-social">
-                            <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
-                            <div class="social-wrap">
-                                <a target="_blank" href="https://facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
-                                <a target="_blank" href="https://youtube.com/" tabindex="-1"><i class="fab fa-youtube"></i></a>
-                                <a target="_blank" href="https://behance.com/" tabindex="-1"><i class="fab fa-behance"></i></a>
-                                <a target="_blank" href="https://twitter.com/" tabindex="-1">
-                                    <svg class="d-inline-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-card-details">
-                        <h4 class="box-title"><a href="team-details.html">Elizabeth Isabella</a></h4>
-                        <span class="box-text">Consultant</span>
-                    </div>
-                </div>
-            </div>
+            }
+          
+           
         </div>
     </div>
 </section>

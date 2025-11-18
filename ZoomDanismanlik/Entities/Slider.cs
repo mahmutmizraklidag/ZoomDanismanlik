@@ -13,6 +13,7 @@ namespace ZoomDanismanlik.Entities
         public string Description { get; set; }
         [Display(Name = "Resim")]
         public string? Image { get; set; }
+        public string? Slug { get; set; }
 
         [Display(Name = "Dil")]
         [Required(ErrorMessage = "Lütfen bir dil seçiniz.")]

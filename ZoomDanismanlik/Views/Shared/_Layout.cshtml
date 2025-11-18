@@ -3,10 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Valom Business Consultancy HTML Template</title>
-    <meta name="description" content="Valom Business Consultancy HTML Template">
+    <title>@ViewData["Title"] | Zoom Danışmanlık</title>
+    <meta name="description" content="@ViewData["MetaDescription"]" />
+    <meta name="keywords" content="@ViewData["MetaKeywords"]" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" type="image/x-icon" href="@Url.Content("~/assets/img/favicon.jpg")">
+
+    <link rel="icon" type="image/png" sizes="16x16" href="@Url.Content("~/img/fav/favicon-16x16.png")">
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/img/fav/favicon-32x32.png")">
+    <link rel="shortcut icon" href="@Url.Content("~/img/fav/favicon.ico")">
+    <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content("~/img/fav/apple-touch-icon.png")">
+    <link rel="manifest" href="@Url.Content("~/img/fav/site.webmanifest")">
+    <link rel="icon" type="image/png" sizes="192x192" href="@Url.Content("~/img/fav/android-chrome-192x192.png")">
+    <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content("~/img/fav/android-chrome-512x512.png")">
+
+    @* <link rel="shortcut icon" type="image/x-icon" href="@Url.Content("~/assets/img/favicon.jpg")"> *@
     <!-- Place favicon.ico in the root directory -->
     <!-- CSS here -->
     <link rel="stylesheet" href="@Url.Content("~/assets/css/bootstrap.min.css")">

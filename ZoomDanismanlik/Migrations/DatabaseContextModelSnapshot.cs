@@ -110,6 +110,40 @@ namespace ZoomDanismanlik.Migrations
                     b.ToTable("Blogs");
                 });
 
+            modelBuilder.Entity("ZoomDanismanlik.Entities.ContactForm", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Subject")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContactForm");
+                });
+
             modelBuilder.Entity("ZoomDanismanlik.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
@@ -119,7 +153,6 @@ namespace ZoomDanismanlik.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Image")
@@ -200,7 +233,7 @@ namespace ZoomDanismanlik.Migrations
                     b.Property<string>("SmtpEmail")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("SmtpPort")
+                    b.Property<int?>("SmtpPort")
                         .HasColumnType("int");
 
                     b.Property<string>("SmtpServer")
@@ -237,6 +270,9 @@ namespace ZoomDanismanlik.Migrations
 
                     b.Property<int>("Language")
                         .HasColumnType("int");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Title")
                         .IsRequired()

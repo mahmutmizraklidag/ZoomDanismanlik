@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +17,11 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
     public class ServicesController : Controller
     {
         private readonly DatabaseContext _context;
-
-        public ServicesController(DatabaseContext context)
+        private readonly IMemoryCache _memoryCache;
+        public ServicesController(DatabaseContext context, IMemoryCache memoryCache)
         {
             _context = context;
+            _memoryCache = memoryCache;
         }
 
         // GET: admin/Services
@@ -56,6 +58,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 if (Image is not null) service.Image = await FileHelper.FileLoaderAsync(Image);
                 _context.Add(service);
                 await _context.SaveChangesAsync();
+                // 🔥 Cache temizleniyor
+                _memoryCache.Remove("SiteData_Tr");
+                _memoryCache.Remove("SiteData_En");
                 return RedirectToAction(nameof(Index));
             }
             var list = _context.Services.Where(x => x.ParentId == 0).ToList();
@@ -129,6 +134,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             dbService.Language = service.Language;
             _context.Update(dbService);
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "Services", new { area = "Admin" });
         }
 
@@ -165,6 +173,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction(nameof(Index));
         }
 

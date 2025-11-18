@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +17,11 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
     public class SlidersController : Controller
     {
         private readonly DatabaseContext _context;
-
-        public SlidersController(DatabaseContext context)
+        private readonly IMemoryCache _memoryCache;
+        public SlidersController(DatabaseContext context, IMemoryCache memoryCache)
         {
             _context = context;
+            _memoryCache = memoryCache;
         }
 
         // GET: admin/Sliders
@@ -47,6 +49,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 if (Image is not null) slider.Image = await FileHelper.FileLoaderAsync(Image);
                 _context.Add(slider);
                 await _context.SaveChangesAsync();
+                // 🔥 Cache temizleniyor
+                _memoryCache.Remove("SiteData_Tr");
+                _memoryCache.Remove("SiteData_En");
                 return RedirectToAction(nameof(Index));
             }
             return View(slider);
@@ -90,6 +95,7 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
             dbSlider.Title = slider.Title;
             dbSlider.Description = slider.Description;
+            dbSlider.Slug = slider.Slug;
             dbSlider.Language = slider.Language;
             if(Image is not null)
             {
@@ -100,6 +106,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 dbSlider.Image = await FileHelper.FileLoaderAsync(Image);
             }
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "Sliders", new { area = "Admin" });
         }
 
@@ -137,6 +146,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction(nameof(Index));
         }
 

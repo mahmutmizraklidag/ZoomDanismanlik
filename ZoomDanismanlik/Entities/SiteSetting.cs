@@ -28,7 +28,7 @@ namespace ZoomDanismanlik.Entities
         [Display(Name = "SMTP Sunucusu")]
         public string? SmtpServer { get; set; }
         [Display(Name = "SMTP Portu")]
-        public int SmtpPort { get; set; }
+        public int? SmtpPort { get; set; }
         [Display(Name = "SMTP Gönderen Mail")]
         public string? SmtpEmail { get; set; }
         [Display(Name = "Mail Şifresi")]

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +17,11 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
     public class AboutsController : Controller
     {
         private readonly DatabaseContext _context;
-
-        public AboutsController(DatabaseContext context)
+        private readonly IMemoryCache _memoryCache;
+        public AboutsController(DatabaseContext context, IMemoryCache memoryCache)
         {
             _context = context;
+            _memoryCache = memoryCache;
         }
 
         // GET: admin/Abouts
@@ -48,6 +50,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 if (HomeImage is not null) about.HomeImage = await FileHelper.FileLoaderAsync(HomeImage);
                 _context.Add(about);
                 await _context.SaveChangesAsync();
+                // 🔥 Cache temizleniyor
+                _memoryCache.Remove("SiteData_Tr");
+                _memoryCache.Remove("SiteData_En");
                 return RedirectToAction(nameof(Index));
             }
             return View(about);
@@ -111,6 +116,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 dbAbout.HomeImage = await FileHelper.FileLoaderAsync(HomeImage);
             }
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "Abouts", new { area = "Admin" });
         }
 
@@ -152,6 +160,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction(nameof(Index));
         }
 

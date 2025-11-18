@@ -17,6 +17,7 @@ namespace ZoomDanismanlik.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Blog> Blogs { get; set; }
         public DbSet<Team> Teams { get; set; }
+        public DbSet<ContactForm> ContactForm { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

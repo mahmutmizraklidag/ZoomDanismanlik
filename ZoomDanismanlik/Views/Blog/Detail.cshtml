@@ -1,4 +1,11 @@
-﻿        <!--==============================
+﻿  @model Blog
+@{
+    ViewData["Title"] = string.IsNullOrEmpty(Model.MetaTitle) ? "Blog" : Model.MetaTitle;
+    ViewData["MetaDescription"] = string.IsNullOrEmpty(Model.MetaDescription) ? DataRequestModel.SiteSetting.MetaDescription : Model.MetaDescription;
+    ViewData["MetaKeywords"] = string.IsNullOrEmpty(Model.Keywords) ? DataRequestModel.SiteSetting.Keywords : Model.Keywords;
+
+}
+      <!--==============================
     Breadcrumb Area
     ==============================-->
 <section class="breadcrumb__area fix" data-background="@Url.Content("~/assets/img/bg/breadcrumb-bg.png")">
@@ -7,17 +14,17 @@
                 <div class="row align-items-center">
                     <div class="col-xl-6">
                         <div class="breadcrumb__content">
-                            <h3 class="title">Blog Details</h3>
+                            <h3 class="title">@Model.Title</h3>
                         </div>
                     </div>
                     <div class="col-xl-6">
                         <div class="breadcrumb-wrap">
                             <nav class="breadcrumb">
                                 <span property="itemListElement" typeof="ListItem">
-                                    <a href="index.html">Home</a>
+                                    <a asp-controller="Home" asp-action="Index">Anasayfa</a>
                                 </span>
                                 <span class="breadcrumb-separator">/</span>
-                                <span property="itemListElement" typeof="ListItem">Blog Details</span>
+                        <span property="itemListElement" typeof="ListItem">@Model.Title</span>
                             </nav>
                         </div>
                     </div>
@@ -36,17 +43,22 @@
                         <div class="blog__details-wrap">
                             <div class="blog__details-thumb">
                                 <div class="thumb">
-                            <img src="@Url.Content("~/assets/img/blog/blog-details-1-1.jpg")" alt="img">
+                            <img src="@Url.Content("~/img/"+Model.Image)" alt="@Model.Title">
 
                                 </div>
-                                <div class="blog__post-date">15 <span>JAN</span></div>
+                        @{
+                            var tarih = Model.CreatedAt; // örnek: DateTime tipinde
+                            var gun = tarih.Day;
+                            var ay = tarih.ToString("MMMM", new System.Globalization.CultureInfo("tr-TR"));
+                        }
+                                <div class="blog__post-date">@gun <span>@ay</span></div>
                             </div>
                             
                             <div class="blog__details-content">
-                                <h3 class="title mb-3">Building smart business solution for you</h3>
-                                <p class="mb-20">Collaboratively pontificate bleeding edge resources with inexpensive methodologies globally initiate multidisciplinary compatible architectures pidiously repurpose leading edge growth strategies with just in time web readiness communicate timely meta services.</p>
+                                <h3 class="title mb-3">@Model.Title</h3>
+                                <p class="mb-20">@Html.Raw(Model.Description)</p>
 
-                                <p class="mb-20">Onubia semper vel donec torquent fusce mauris felis aptent lacinia nisl, lectus himenaeos euismod molestie iaculis interdum in laoreet condimentum dictum, quisque quam risus sollicitudin gravida ut odio per a et. Gravida maecenas lobortis suscipit mus sociosqu convallis, mollis vestibulum donec aliquam risus sapien ridiculus, nulla sollicitudin eget in venenatis. Tortor montes platea iaculis posuere per mauris, eros porta blandit curabitur ullamcorper varius</p>
+                               
                               
                                
                                

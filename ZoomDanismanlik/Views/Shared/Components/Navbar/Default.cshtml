@@ -6,7 +6,9 @@
 <div id="preloader" class="white-bg">
     <div id="loader" class="loader">
         <div class="loader-container">
-            <div class="loader-icon"><img src="assets/img/logo/preloader.svg" alt="Preloader"></div>
+            <div class="loader-icon">
+                <img src="@Url.Content("~/img/" + DataRequestModel.SiteSetting.Logo)" alt="Preloader">
+            </div>
         </div>
     </div>
 </div>
@@ -24,7 +26,7 @@
             <div class="row">
                 <div class="col-xl-6 col-md-8">
                     <ul class="tg-header__top-info left-side list-wrap">
-                        <li><i class="far fa-envelope"></i><a href="mailto:info@valom.com">info@valom.com</a></li>
+                        <li><i class="far fa-envelope"></i><a href="mailto:@DataRequestModel.SiteSetting.Email">@DataRequestModel.SiteSetting.Email</a></li>
                        
                     </ul>
                 </div>
@@ -33,16 +35,10 @@
                         
                         <li class="tg-header__top-social">
                             <ul class="list-wrap">
-                                <li><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-                                <li>
-                                    <a href="https://twitter.com" target="_blank">
-                                        <svg class="d-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li><a href="https://www.fa-linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                               
+                                <li><a href="@DataRequestModel.SiteSetting.LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </li>
                     </ul>
@@ -57,8 +53,8 @@
                     <div class="tgmenu__wrap">
                         <nav class="tgmenu__nav">
                             <div class="logo">
-                                <a href="index.html">
-                                    <img src="@Url.Content("~/assets/img/logo/logo.svg")" alt="Logo">
+                                <a asp-controller="Home" asp-action="Index">
+                                    <img src="@Url.Content("~/img/"+DataRequestModel.SiteSetting.Logo)" alt="Logo">
                                 </a>
                             </div>
                             <div class="tgmenu__navbar-wrap tgmenu__main-menu d-none d-lg-flex">
@@ -74,8 +70,12 @@
                                     <li class="menu-item-has-children @(currentController == "Service" ? "active" : "")">
                                         <a href="#">Hizmetler</a>
                                         <ul class="sub-menu">
-                                            <li><a href="service.html">Services</a></li>
-                                            <li><a href="service-details.html">Service Details</a></li>
+                                            @foreach(var item in DataRequestModel.Services)
+                                            {
+                                                <li><a asp-controller="Service" asp-action="Index" asp-route-slug="@item.Slug">@item.Title</a></li>
+                                            }
+                                            
+                                          
                                         </ul>
                                     </li>
 
@@ -113,7 +113,7 @@
             <div class="close-btn"><i class="fas fa-times"></i></div>
             <div class="nav-logo">
                 <a href="index.html">
-                    <img src="@Url.Content("~/assets/img/logo/logo.svg")" alt="Logo">
+                    <img src="@Url.Content("~/img/"+DataRequestModel.SiteSetting.Logo)" alt="Logo">
                 </a>
             </div>
             <div class="tgmobile__menu-outer">
@@ -122,23 +122,23 @@
             <div class="tgmobile__menu-bottom">
                 <div class="contact-info">
                     <ul class="list-wrap">
-                        <li>E-Mail: <a href="mailto:info@valom.com">info@valom.com</a></li>
-                        <li>Telefon: <a href="tel:0123456789">+123 888 9999</a></li>
+                        <li>E-Mail: <a href="mailto:@DataRequestModel.SiteSetting.Email">@DataRequestModel.SiteSetting.Email</a></li>
+                        <li>Telefon: <a href="tel:@DataRequestModel.SiteSetting.Phone">@DataRequestModel.SiteSetting.Phone</a></li>
                     </ul>
                 </div>
                 <div class="social-links">
                     <ul class="list-wrap">
-                        <li><a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="@DataRequestModel.SiteSetting.Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
                         <li>
-                            <a href="https://twitter.com" target="_blank">
+                            <a href="@DataRequestModel.SiteSetting.Twitter" target="_blank">
                                 <svg class="d-block" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M8.33192 5.92804L13.5438 0H12.3087L7.78328 5.14724L4.16883 0H0L5.46575 7.78353L0 14H1.2351L6.01407 8.56431L9.83119 14H14L8.33192 5.92804ZM6.64027 7.85211L6.08648 7.07704L1.68013 0.909771H3.57718L7.13316 5.88696L7.68694 6.66202L12.3093 13.1316H10.4123L6.64027 7.85211Z" fill="currentColor" />
                                 </svg>
                             </a>
                         </li>
-                        <li><a href="https://www.whatsapp.com/" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
-                        <li><a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a></li>
-                        <li><a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                      
+                        <li><a href="@DataRequestModel.SiteSetting.Instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="@DataRequestModel.SiteSetting.YouTube" target="_blank"><i class="fab fa-youtube"></i></a></li>
                     </ul>
                 </div>
             </div>

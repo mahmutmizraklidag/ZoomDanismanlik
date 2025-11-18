@@ -32,6 +32,7 @@
                         <tr>
                             <th>Görsel</th>
                             <th>Açıklama</th>
+                            <th>Slug</th>
                             <th>Dil</th>
                             <th class="text-end">İşlemler</th>
                         </tr>
@@ -52,7 +53,7 @@
                                 </td>
 
                                 <td>@(item.Description?.Length > 60 ? item.Description.Substring(0, 60) + "..." : item.Description)</td>
-
+                                <td>@item.Slug</td>
                                 <td>@item.Language</td>
                                 <td class="text-end">
                                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary me-1">

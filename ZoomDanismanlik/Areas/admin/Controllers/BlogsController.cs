@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +17,11 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
     public class BlogsController : Controller
     {
         private readonly DatabaseContext _context;
-
-        public BlogsController(DatabaseContext context)
+        private readonly IMemoryCache _memoryCache;
+        public BlogsController(DatabaseContext context, IMemoryCache memoryCache)
         {
             _context = context;
+            _memoryCache = memoryCache;
         }
 
         // GET: admin/Blogs
@@ -70,6 +72,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 if (Image is not null) blog.Image = await FileHelper.FileLoaderAsync(Image);
                 _context.Add(blog);
                 await _context.SaveChangesAsync();
+                // 🔥 Cache temizleniyor
+                _memoryCache.Remove("SiteData_Tr");
+                _memoryCache.Remove("SiteData_En");
                 return RedirectToAction("Index", "Blogs", new { area = "Admin" });
             }
             return View(blog);
@@ -123,6 +128,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 dbBlog.Image = await FileHelper.FileLoaderAsync(Image);
             }
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "Blogs", new { area = "Admin" });
         }
 
@@ -160,6 +168,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "Blogs", new { area = "Admin" });
         }
 

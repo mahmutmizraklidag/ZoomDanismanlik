@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +17,11 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
     public class SiteSettingsController : Controller
     {
         private readonly DatabaseContext _context;
-
-        public SiteSettingsController(DatabaseContext context)
+        private readonly IMemoryCache _memoryCache;
+        public SiteSettingsController(DatabaseContext context, IMemoryCache memoryCache)
         {
             _context = context;
+            _memoryCache = memoryCache;
         }
 
         // GET: admin/SiteSettings
@@ -48,6 +50,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 if (Logo is not null) siteSetting.Logo = await FileHelper.FileLoaderAsync(Logo);
                 _context.Add(siteSetting);
                 await _context.SaveChangesAsync();
+                // 🔥 Cache temizleniyor
+                _memoryCache.Remove("SiteData_Tr");
+                _memoryCache.Remove("SiteData_En");
                 return RedirectToAction(nameof(Index));
             }
             return View(siteSetting);
@@ -110,6 +115,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
                 dbSiteSetting.Logo = await FileHelper.FileLoaderAsync(Logo);
             }
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction("Index", "SiteSettings", new { area = "Admin" });
         }
 
@@ -147,6 +155,9 @@ namespace ZoomDanismanlik.Areas.admin.Controllers
             }
 
             await _context.SaveChangesAsync();
+            // 🔥 Cache temizleniyor
+            _memoryCache.Remove("SiteData_Tr");
+            _memoryCache.Remove("SiteData_En");
             return RedirectToAction(nameof(Index));
         }
 
