@@ -23,6 +23,7 @@ namespace ZoomDanismanlik.Tools
             message.Subject = subject;
 
             message.Body = new BodyBuilder
+
             {
                 HtmlBody = htmlBody
             }.ToMessageBody();

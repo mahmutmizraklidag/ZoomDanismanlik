@@ -58,7 +58,7 @@ app.Use(async (context, next) =>
 
         return new
         {
-            Services = await db.Services.Where(x => x.Language.ToString() == lang && x.ParentId == 0).ToListAsync(),
+            Services = await db.Services.Where(x => x.Language.ToString() == lang && x.ParentId == 0).AsNoTracking().ToListAsync(),
             About = await db.Abouts.FirstOrDefaultAsync(x => x.Language.ToString() == lang),
             Teams = await db.Teams.Where(x => x.Language.ToString() == lang && x.IsHomePage == true).ToListAsync(),
             SiteSetting = await db.SiteSettings.FirstOrDefaultAsync(x => x.Language.ToString() == lang),
